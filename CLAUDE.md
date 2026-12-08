@@ -14,6 +14,30 @@
 3. **Verification**: Run `pnpm check`, `pnpm test`, and `pnpm build` after every task/milestone. Keep all 166+ tests passing.
 4. **Caveman Mode**: Terse, fragment-based responses. High signal, low token overhead. Drop pleasantries.
 
+## Verification rules (5 rules)
+1. Done means proven.
+   - Define the proof before you start.
+   - Code proof is the output of `pnpm check`, `pnpm test` and `pnpm build` from this session.
+   - UI proof is a screenshot of each changed page, with each changed button and link clicked.
+   - If you cannot show the proof, write NOT VERIFIED and name what you did not check.
+2. Use it like a user.
+   - After the tests pass, run `pnpm dev` and walk the guest draft from `/app/cards/new` to the *Sign in to publish* dialog.
+   - Publish past sign-in needs real Google OAuth and a database, so use `docs/runbook.md`, section 8, on staging for that part.
+   - Save repeat checks as scripts, as in `scripts/browser-checks.py` and `scripts/smoke.mjs`.
+3. Do not grade your own work.
+   - For a non-trivial change, get a review from a fresh context before you report done.
+   - The no-mistakes pipeline review counts as this review.
+   - Do not write a test that restates the implementation.
+4. One-way doors need a human.
+   - Never push to `main` without approval, because a push to `main` deploys to production on Vercel.
+   - Never run a live payment through PayMongo or 2C2P, or set `PAYMENT_PROVIDER_ENV` to production, without approval.
+   - Never trigger a real email through Resend (`server/_core/mail.ts`) to a real person without approval.
+   - Never run `pnpm db:push` or SQL against the production Supabase database without approval.
+   - Never delete user data, cards, contacts or uploads. Prefer archive or move over delete.
+5. Corrections become checks.
+   - When a mistake repeats or the owner corrects one, propose a test, script or hook that fails on it.
+   - Never use a code comment to excuse skipped work.
+
 ## Remaining Roadmap
 
 ### Phase 3: Advanced Features & Refinements (T21–T25)
