@@ -49,13 +49,13 @@ with sync_playwright() as p:
     pg3 = b.new_page(viewport={"width": 390, "height": 844})
     pg3.goto(f"{BASE}/app/cards/new"); pg3.wait_for_timeout(2500)
     pg3.evaluate("localStorage.removeItem('heyitsme.preview.card')")
-    pg3.click("button:has-text('Save card')"); pg3.wait_for_timeout(1200)
+    pg3.click("button:has-text('Save draft')"); pg3.wait_for_timeout(1200)
     focused = pg3.evaluate("document.activeElement && document.activeElement.id")
     saved = pg3.evaluate("localStorage.getItem('heyitsme.preview.card')")
     ok("A3 empty save focuses the name field", focused == "field-displayName", f"focused={focused}")
     ok("A3 empty save persists nothing", saved is None)
-    pg3.fill("#field-displayName", "Test Person"); pg3.fill("#field-email", "bad-email")
-    pg3.click("button:has-text('Save card')"); pg3.wait_for_timeout(1200)
+    pg3.fill("#field-displayName", "Test Person"); pg3.click("#builder-tab-contact"); pg3.fill("#field-email", "bad-email")
+    pg3.click("button:has-text('Save draft')"); pg3.wait_for_timeout(1200)
     focused = pg3.evaluate("document.activeElement && document.activeElement.id")
     ok("A3 invalid email is focused", focused == "field-email", f"focused={focused}")
 
@@ -85,7 +85,7 @@ with sync_playwright() as p:
     ok("A6 denied clipboard shows the link to copy by hand", "Copy this link" in txt and "Link copied." not in txt)
     pg6.keyboard.press("Escape")
     pg6.evaluate("() => { navigator.share = () => Promise.reject(Object.assign(new Error('cancel'), { name: 'AbortError' })); }")
-    pg6.click(".lx-nav >> text=Share"); pg6.wait_for_timeout(700)
+    pg6.click(".lx-nav .lx-nav-share:not(.lx-nav-copy)"); pg6.wait_for_timeout(700)
     ok("A6 cancelled native share stays quiet", "Link copied." not in pg6.inner_text("body") and "Copy this link" not in pg6.inner_text("body"))
 
     # A7: Support opens a dialog with the address, no mailto navigation.
