@@ -2,6 +2,7 @@ import { getNextLightboxIndex, getPrevLightboxIndex, isLightboxOpen, type Portfo
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 interface GalleryLightboxProps {
   items: PortfolioItem[];
@@ -51,7 +52,7 @@ export function GalleryLightbox({
     };
   }, [isOpen, currentIndex, items.length, onClose, onNavigate]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && currentItem && currentIndex !== null && (
         <motion.div
@@ -128,6 +129,7 @@ export function GalleryLightbox({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

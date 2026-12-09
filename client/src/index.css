@@ -718,6 +718,9 @@ main[tabindex="-1"]:focus { outline: 0; }
   display: flex;
   flex-direction: column;
   padding: 16px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 .gallery-lightbox-topbar {
   display: flex;
