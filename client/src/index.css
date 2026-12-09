@@ -722,6 +722,9 @@ main[tabindex="-1"]:focus { outline: 0; }
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-lightbox-overlay *, .gallery-lightbox-overlay *::before, .gallery-lightbox-overlay *::after { transition: none !important; }
+}
 .gallery-lightbox-topbar {
   display: flex;
   justify-content: space-between;
