@@ -722,6 +722,7 @@ main[tabindex="-1"]:focus { outline: 0; }
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
+.gallery-lightbox-overlay :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .gallery-lightbox-overlay *, .gallery-lightbox-overlay *::before, .gallery-lightbox-overlay *::after { transition: none !important; }
 }
