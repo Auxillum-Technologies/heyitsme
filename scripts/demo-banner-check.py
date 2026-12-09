@@ -4,6 +4,7 @@ Needs Python Playwright. Usage: python scripts/demo-banner-check.py [BASE_URL] [
 Exits 1 when any check fails."""
 import json
 import sys
+
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000"
