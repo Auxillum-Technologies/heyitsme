@@ -867,7 +867,9 @@
 .lx-preview .lx { --aurora-speed: 1.6; }
 
 /* ============ Demo banner (outside .lx, so plain colours) ============ */
+/* position + z-index: the banner sits outside .lx, so without them the fixed .lx-aurora backdrop paints over it. */
 .lx-demo-banner {
+  position: relative; z-index: 1;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px;
   padding: 10px 16px; color: #fff; background: #15162b; font: 500 13px/1.4 "DM Sans Variable", system-ui, sans-serif;
 }
