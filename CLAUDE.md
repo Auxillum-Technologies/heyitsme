@@ -27,7 +27,7 @@
    - Save repeat checks as scripts in `scripts/`, as in `scripts/smoke.mjs`. Run a script again before you use it as proof.
 3. Do not grade your own work.
    - For a non-trivial change, get a review from a fresh context before you report done.
-   - Product work ships through the no-mistakes pipeline, and its review counts as this review.
+   - Product work ships through Infinitary at Careful rigor, where an independent review from a fresh context counts as this review.
    - Internal-only work ships as a direct PR. Use `/code-review`, or a subagent that did not see the build conversation.
    - Do not write a test that restates the implementation.
 4. One-way doors need a human.
